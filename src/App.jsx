@@ -143,6 +143,32 @@ function App() {
     },
   ],
 };
+const thingsPage = {
+  title: t.things,
+  icon: "🎯",
+  items: [
+    {
+      title: "Rhodes Old Town",
+      text: "Explore the medieval Old Town of Rhodes, shops, restaurants and historic streets.",
+      href: "https://www.google.com/maps/search/Rhodes+Old+Town/",
+    },
+    {
+      title: "Lindos",
+      text: "Visit the traditional village of Lindos and the famous Acropolis.",
+      href: "https://www.google.com/maps/search/Lindos+Rhodes/",
+    },
+    {
+      title: "Water Park",
+      text: "A fun day out for families and friends, located close to Faliraki.",
+      href: "https://www.google.com/maps/search/Water+Park+Faliraki/",
+    },
+    {
+      title: "Boat Trips",
+      text: "Find boat trips from Faliraki and nearby areas.",
+      href: "https://www.google.com/maps/search/Faliraki+boat+trips/",
+    },
+  ],
+};
   useEffect(() => {
     const seen = localStorage.getItem("ermou44_install_popup_seen");
 
@@ -182,6 +208,36 @@ if (activePage === "beaches") {
 
         <div className="miniGrid">
           {beachPage.items.map((item) => (
+            <a
+              key={item.title}
+              className="miniCard"
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <span>Open Map →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+if (activePage === "things") {
+  return (
+    <main className="app">
+      <section className="miniPage">
+        <button className="backBtn" onClick={() => setActivePage(null)}>
+          ← Back
+        </button>
+
+        <div className="miniIcon">{thingsPage.icon}</div>
+        <h1>{thingsPage.title}</h1>
+
+        <div className="miniGrid">
+          {thingsPage.items.map((item) => (
             <a
               key={item.title}
               className="miniCard"
@@ -359,11 +415,12 @@ return (
     <span>Explore →</span>
   </button>
 
-  <Card
-    icon="🎯"
-    title={t.things}
-    text="Rhodes Old Town, Lindos, Water Park and boat trips."
-  />
+  <button className="card buttonCard" onClick={() => setActivePage("things")}>
+  <div className="icon">🎯</div>
+  <h2>{t.things}</h2>
+  <p>Rhodes Old Town, Lindos, Water Park and boat trips.</p>
+  <span>Explore →</span>
+</button>
 </Section>
       <section className="book">
         <h2>{t.book}</h2>
